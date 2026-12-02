@@ -5,13 +5,12 @@ import java.util.Map;
 
 public class Solution {
 
-    List<Character> colors = "roygbvroygbv".chars()
-            .mapToObj(c -> (char) c)
-            .toList();
+    List<Character> colors = "roygbvroygbv".chars().mapToObj(c -> (char) c).toList();
 
     public void getDistanceValue(String input){
 
         List<Character> chars = input.chars().mapToObj(c -> (char) c).toList();
+
         System.out.println("Robot travels distance of: " + getDistance(chars));
     }
 
@@ -24,27 +23,25 @@ public class Solution {
                 'y',2,
                 'o',1);
 
-        List<Character> chars = input.chars()
-                .mapToObj(c -> (char) c).sorted((a, b) -> Integer.compare(colorRank.get(b), colorRank.get(a))).toList();
+        List<Character> chars = input.chars().mapToObj(c -> (char) c).sorted((a, b) -> Integer.compare(colorRank.get(b), colorRank.get(a))).toList();
 
         System.out.println("Robot, using rearranged list, travels distance of: " + getDistance(chars));
     }
 
     private int getDistance(List<Character> chars){
 
-        char currentColor = 'r';
+        char currentColor = chars.getFirst();
         int distance = 0;
 
         for (Character character: chars){
-            distance = distance + getDistance(currentColor, character);
+            distance = distance + getDistanceBetweenColors(currentColor, character);
             currentColor = character;
         }
 
         return distance;
     }
 
-    private int getDistance(char startingPoint, char endingPoint){
-        int endingIndex = colors.indexOf(startingPoint) >= colors.indexOf(endingPoint) ? colors.lastIndexOf(endingPoint) : colors.indexOf(endingPoint);
-        return endingIndex - colors.indexOf(startingPoint);
+    private int getDistanceBetweenColors(char startingPoint, char endingPoint){
+        return (colors.indexOf(startingPoint) >= colors.indexOf(endingPoint) ? colors.lastIndexOf(endingPoint) : colors.indexOf(endingPoint)) - colors.indexOf(startingPoint);
     }
 }
